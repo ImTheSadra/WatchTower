@@ -248,6 +248,6 @@ int main()
 
 Now that you have a basic understanding of WatchTower, continue with the following guides:
 
-- **ErrorHandling.md** — Learn about `WT::Code`, exceptions, and error propagation.
-- **Graphics.md** — Graphics API helpers for OpenGL, DirectX, and Windows.
-- **Reference.md** — Complete API and macro reference.
+- **ErrorHandling.md** - Learn about `WT::Code`, exceptions, and error propagation.
+- **Graphics.md** - Graphics API helpers for OpenGL, DirectX, and Windows.
+- **Reference.md** - Complete API and macro reference.
