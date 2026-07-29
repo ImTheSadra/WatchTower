@@ -2,6 +2,8 @@
 
 > A lightweight diagnostics, logging and error management library for **Pengine**.
 
+![WatchTower](./logo.png)
+
 WatchTower is the central diagnostics system used by Pengine. It provides a consistent interface for logging, exception handling, recoverable error propagation, and graphics API validation.
 
 Unlike traditional logging libraries, WatchTower keeps the entire error chain alive. When a function fails, every caller in the chain is preserved, making debugging significantly easier.
