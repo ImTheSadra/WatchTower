@@ -5,6 +5,11 @@ file(GLOB_RECURSE WT_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/Source/*.cpp)
 
 add_library(WT STATIC ${WT_SOURCES})
 
+target_include_directories(WT
+    PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/Source
+)
+
 if(USE_DX)
     file(GLOB SDK_VERSIONS "C:/Program Files (x86)/Windows Kits/10/Include/*")
     list(SORT SDK_VERSIONS ORDER DESCENDING)
