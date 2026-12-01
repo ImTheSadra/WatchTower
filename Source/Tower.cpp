@@ -118,4 +118,26 @@ namespace WT{
         file.close();
         #endif
     }
+
+    WatchTower& WatchTower::Get(const std::string& id) {
+
+        static std::unordered_map<
+            std::string,
+            std::unique_ptr<WatchTower>
+        > instances;
+
+        static std::mutex mutex;
+
+        std::lock_guard<std::mutex> lock(mutex);
+
+        auto& instance = instances[id];
+
+        if (!instance) {
+            instance = std::unique_ptr<WatchTower>(
+                new WatchTower()
+            );
+        }
+
+        return *instance;
+    }
 };

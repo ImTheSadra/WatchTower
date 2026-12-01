@@ -7,6 +7,8 @@
 #include <fstream>
 #include <cstdlib>
 #include <memory> 
+#include <unordered_map>
+#include <mutex>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -53,45 +55,58 @@ namespace WT {
 
     static void ShowMessage(const char* title, const char* content, bool isError = true);
 
+    
     class WatchTower {
     public:
+        // Get or create an instance by ID
+        static WatchTower& Get(const std::string& id);
+
+        // Backward compatibility
+        static WatchTower& GetInstance() {
+            return Get("default");
+        }
+
         class Exception : public std::exception {
         public:
             Exception(const char* file, int line, std::string content, const char* function = "unknown");
             Exception(std::string content);
+
             #ifdef _WIN32
             Exception(HRESULT hr);
             Exception(const char* file, int line, HRESULT hr, const char* function = "unknown");
             #endif
+
             #ifdef _GL
             Exception(const char* file, int line, GLenum err, const char* function = "unknown");
             Exception(GLenum err);
             #endif
+
             #ifdef _DX
             struct DXInfo {
                 std::string info;
                 bool hasError = false;
             };
+
             static DXInfo checkInfo(ID3D11Device* device);
             static DXInfo checkInfo(HRESULT hr, ID3D11Device* device);
+
             Exception(const char* file, int line, HRESULT hr, ID3D11Device* device, const char* function = "unknown");
             #endif
+
             void Show();
             const char* what() const noexcept override;
+
             #ifdef _WIN32
             static std::string Translate(HRESULT hr);
             #endif
+
             #ifdef _GL
             static std::string GLTranslate(GLenum error);
             #endif
+
         private:
             mutable std::string whatBuffer;
         };
-
-        static WatchTower& GetInstance() {
-            static WatchTower tower;
-            return tower;
-        }
 
         void Log(std::string content, bool logo = true);
         void Warn(std::string content, bool logo = true);
@@ -99,21 +114,24 @@ namespace WT {
         void Succeed(std::string content, bool logo = true);
 
         void Init();
-        // void ClearCmd();
+
         ~WatchTower();
 
         struct CmdOutput {
             enum class Type {
                 Logging, Success_, Warning, GotError
             };
+
             Type type;
             std::string content;
         };
-        
+
     private:
         WatchTower() = default;
+
         std::vector<CmdOutput> outputs{};
     };
+
 };
 
 #define WTC_SUCCESS WT::Code::Succeed(__FUNCTION__)
