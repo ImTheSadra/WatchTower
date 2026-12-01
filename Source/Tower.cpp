@@ -51,7 +51,7 @@ namespace WT{
                 content.replace(pos, 1, "\n\t");
                 pos += 2;
             }
-            oss << "[-]\t" << content;
+            oss << "[-]\t[" << id << "]\t" << content;
         } else {
             oss << "[==========Error==========]\n" << content << "\n[=========================]";
         }
@@ -64,7 +64,7 @@ namespace WT{
         std::stringstream oss;
 
         if(logo){
-            oss << "[!]\t" << content;
+            oss << "[!]\t[" << id << "]\t" << content;
         } else {
             oss << "[==========Warn===========]\n" << content << "\n[=========================]";
         }
@@ -76,9 +76,9 @@ namespace WT{
         std::stringstream oss;
 
         if (logo){
-            oss << "[~]\t" << content;
+            oss << "[~]\t[" << id << "]\t" << content;
         } else {
-            oss << content;
+            oss << "[" << id << "]\t" << content;
         }
 
         #ifdef _DEBUG
@@ -92,9 +92,9 @@ namespace WT{
         std::stringstream oss;
 
         if (logo){
-            oss << "[+]\t" << content;
+            oss << "[+]\t[" << id << "]\t" << content;
         } else {
-            oss << content;
+            oss << "[" << id << "]\t" << content;
         }
 
         #ifdef _DEBUG
@@ -134,7 +134,7 @@ namespace WT{
 
         if (!instance) {
             instance = std::unique_ptr<WatchTower>(
-                new WatchTower()
+                new WatchTower(id)
             );
         }
 

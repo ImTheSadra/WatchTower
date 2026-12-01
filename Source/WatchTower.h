@@ -127,9 +127,12 @@ namespace WT {
         };
 
     private:
-        WatchTower() = default;
+        WatchTower(const std::string& id) : id(id) {}
 
         std::vector<CmdOutput> outputs{};
+
+        std::string id;
+
     };
 
 };
